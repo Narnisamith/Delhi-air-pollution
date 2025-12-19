@@ -1,0 +1,1778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Delhi Air Pollution – Act Now</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: #050816;
+      color: #f5f5f5;
+      line-height: 1.6;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    :root {
+      --accent: #22c55e;
+      --accent-soft: rgba(34, 197, 94, 0.1);
+      --danger: #f97316;
+      --card-bg: rgba(15, 23, 42, 0.9);
+      --glass: rgba(15, 23, 42, 0.7);
+      --border: rgba(148, 163, 184, 0.3);
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #020617;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #64748b;
+      border-radius: 4px;
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 50;
+      background: linear-gradient(to bottom, rgba(15, 23, 42, 0.95), rgba(15, 23, 42, 0.7), transparent);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.3);
+    }
+
+    .nav {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0.7rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-size: 0.9rem;
+    }
+
+    .logo-badge {
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 30%, #e5e7eb, #6b7280 40%, #020617 80%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      border: 1px solid #e5e7eb20;
+      box-shadow: 0 0 25px rgba(248, 250, 252, 0.3);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.25rem;
+      font-size: 0.9rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #e5e7eb;
+      padding: 0.25rem 0.5rem;
+      border-radius: 999px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 0 0, rgba(56, 189, 248, 0.6), transparent 55%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      z-index: -1;
+    }
+
+    .nav-links a:hover::after {
+      opacity: 1;
+    }
+
+    .nav-cta {
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #22c55e, #a3e635);
+      color: #022c22;
+      font-size: 0.85rem;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      box-shadow: 0 10px 30px rgba(34, 197, 94, 0.6);
+      transform: translateY(0);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .nav-cta:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 18px 35px rgba(34, 197, 94, 0.7);
+    }
+
+    main {
+      padding-top: 70px;
+    }
+
+    section {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 4rem 1.25rem;
+    }
+
+    /* HERO */
+
+    .hero {
+      min-height: calc(100vh - 70px);
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+        padding-top: 2rem;
+      }
+    }
+
+    .hero-text h1 {
+      font-size: clamp(2.5rem, 4vw + 1rem, 3.4rem);
+      line-height: 1.05;
+      margin-bottom: 1rem;
+      background: linear-gradient(to right, #e5e7eb, #eab308, #22c55e);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.8rem;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid rgba(250, 204, 21, 0.7);
+      background: rgba(23, 23, 23, 0.75);
+      margin-bottom: 0.9rem;
+      box-shadow: 0 0 20px rgba(234, 179, 8, 0.4);
+    }
+
+    .hero-badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #f97316;
+      box-shadow: 0 0 12px #f97316;
+      animation: pulse 1.3s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.6); opacity: 0.15; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .hero-text p {
+      font-size: 0.98rem;
+      color: #cbd5f5;
+      max-width: 32rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .btn-primary,
+    .btn-ghost {
+      padding: 0.7rem 1.35rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease, border 0.12s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #22c55e, #4ade80);
+      color: #022c22;
+      box-shadow: 0 10px 25px rgba(34, 197, 94, 0.6);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 18px 30px rgba(34, 197, 94, 0.7);
+    }
+
+    .btn-ghost {
+      border: 1px solid rgba(148, 163, 184, 0.8);
+      background: rgba(15, 23, 42, 0.7);
+      color: #e5e7eb;
+    }
+
+    .btn-ghost:hover {
+      border-color: #38bdf8;
+      background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.3), rgba(15, 23, 42, 0.7));
+      transform: translateY(-1px);
+    }
+
+    .hero-mini {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+      font-size: 0.8rem;
+      color: #9ca3af;
+    }
+
+    .hero-mini span {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .hero-mini-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #22c55e;
+      box-shadow: 0 0 12px rgba(34, 197, 94, 0.7);
+    }
+
+    /* Hero visual side */
+
+    .hero-visual {
+      position: relative;
+      height: 360px;
+      border-radius: 1.7rem;
+      overflow: hidden;
+      background: radial-gradient(circle at top, #111827, #020617);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      box-shadow:
+        0 20px 35px rgba(15, 23, 42, 0.8),
+        0 0 120px rgba(234, 179, 8, 0.09);
+      padding: 1.3rem 1.3rem 1rem 1.3rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      isolation: isolate;
+    }
+
+    @media (max-width: 600px) {
+      .hero-visual {
+        height: 320px;
+      }
+    }
+
+    .skyline {
+      position: relative;
+      flex: 1;
+      overflow: hidden;
+      border-radius: 1.2rem;
+      background: linear-gradient(180deg, #030712, #020617 55%, #111827 100%);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+    }
+
+    .smog-layer {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top, rgba(148, 163, 184, 0.35), transparent 60%);
+      mix-blend-mode: screen;
+      animation: smogPulse 6s ease-in-out infinite;
+      opacity: 0.9;
+      pointer-events: none;
+    }
+
+    @keyframes smogPulse {
+      0%, 100% { opacity: 0.9; transform: translateY(0); }
+      45% { opacity: 0.45; transform: translateY(-10px); }
+      60% { opacity: 0.6; transform: translateY(-6px); }
+    }
+
+    .buildings {
+      position: absolute;
+      inset: auto 0 0;
+      height: 55%;
+      display: flex;
+      align-items: flex-end;
+      gap: 0.5rem;
+      padding: 0 1.5rem 1rem;
+    }
+
+    .building {
+      flex: 1;
+      border-radius: 0.4rem 0.4rem 0 0;
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.1), #020617);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .building small {
+      position: absolute;
+      top: 0.4rem;
+      left: 0.4rem;
+      font-size: 0.6rem;
+      color: rgba(226, 232, 240, 0.7);
+    }
+
+    .building::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(to right, transparent 75%, rgba(15, 23, 42, 0.9) 76%);
+      background-size: 6px 100%;
+      opacity: 0.8;
+    }
+
+    .cars-row {
+      position: absolute;
+      inset: auto 0 0;
+      height: 24%;
+      padding: 0 1rem 0.9rem;
+      display: flex;
+      align-items: flex-end;
+      gap: 1.2rem;
+    }
+
+    .road {
+      position: absolute;
+      height: 40%;
+      inset: auto 0 0;
+      background: linear-gradient(180deg, #020617, #020617);
+    }
+
+    .car {
+      width: 46px;
+      height: 22px;
+      border-radius: 999px;
+      background: #e5e7eb;
+      position: relative;
+      box-shadow: 0 0 12px rgba(15, 23, 42, 0.9);
+      overflow: hidden;
+      transform-origin: center;
+      animation: carBounce 1.2s ease-in-out infinite;
+    }
+
+    .car:nth-child(2) {
+      animation-delay: 0.25s;
+    }
+
+    .car:nth-child(3) {
+      animation-delay: 0.4s;
+    }
+
+    @keyframes carBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-2px); }
+    }
+
+    .car::after {
+      content: "";
+      position: absolute;
+      inset: 40% -30px -50%;
+      background: radial-gradient(circle at 0 50%, rgba(248, 113, 113, 0.9), transparent 55%);
+      opacity: 0.7;
+    }
+
+    .car-mask {
+      position: absolute;
+      right: 6px;
+      top: 3px;
+      width: 14px;
+      height: 10px;
+      border-radius: 999px;
+      border: 2px solid #0f172a;
+    }
+
+    .car-window {
+      position: absolute;
+      left: 6px;
+      top: 3px;
+      width: 18px;
+      height: 10px;
+      border-radius: 6px;
+      background: linear-gradient(135deg, #e0f2fe, #93c5fd);
+    }
+
+    .aqi-chip {
+      position: absolute;
+      top: 0.7rem;
+      right: 0.7rem;
+      background: rgba(15, 23, 42, 0.9);
+      border-radius: 999px;
+      padding: 0.35rem 0.7rem;
+      font-size: 0.75rem;
+      display: inline-flex;
+      gap: 0.4rem;
+      align-items: center;
+      border: 1px solid rgba(251, 146, 60, 0.7);
+      box-shadow: 0 0 16px rgba(251, 146, 60, 0.55);
+    }
+
+    .aqi-badge {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: conic-gradient(from 210deg, #22c55e, #facc15, #f97316, #dc2626, #7f1d1d);
+    }
+
+    .aqi-value {
+      font-weight: 600;
+      color: #fed7aa;
+    }
+
+    .hero-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      margin-top: 0.75rem;
+      color: #9ca3af;
+    }
+
+    .hero-toggle {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .toggle {
+      width: 42px;
+      height: 22px;
+      border-radius: 999px;
+      padding: 2px;
+      background: #1e293b;
+      border: 1px solid rgba(148, 163, 184, 0.65);
+      position: relative;
+      cursor: pointer;
+      transition: background 0.25s ease, box-shadow 0.25s ease, border 0.25s ease;
+    }
+
+    .toggle-knob {
+      width: 16px;
+      height: 16px;
+      border-radius: 999px;
+      background: #e5e7eb;
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      transition: transform 0.25s ease;
+      box-shadow: 0 0 12px rgba(249, 250, 251, 0.6);
+    }
+
+    .toggle.on {
+      background: #022c22;
+      border-color: rgba(34, 197, 94, 0.6);
+      box-shadow: 0 0 18px rgba(34, 197, 94, 0.8);
+    }
+
+    .toggle.on .toggle-knob {
+      transform: translateX(18px);
+    }
+
+    .hero-emojis span {
+      opacity: 0.8;
+    }
+
+    /* SECTION HEADERS */
+
+    .section-label {
+      text-transform: uppercase;
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      color: #a5b4fc;
+      margin-bottom: 0.3rem;
+    }
+
+    .section-title {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-subtitle {
+      font-size: 0.9rem;
+      color: #9ca3af;
+      max-width: 36rem;
+      margin-bottom: 2rem;
+    }
+
+    /* STATS SECTION */
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .stat-card {
+      background: var(--card-bg);
+      border-radius: 1.25rem;
+      padding: 1.2rem 1.2rem 1rem;
+      border: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+      transform: translateY(0);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border 0.18s ease, background 0.18s ease;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.85);
+      border-color: rgba(56, 189, 248, 0.8);
+      background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.28), rgba(15, 23, 42, 0.97));
+    }
+
+    .stat-tag {
+      font-size: 0.7rem;
+      color: #e5e7eb;
+      opacity: 0.7;
+      margin-bottom: 0.35rem;
+    }
+
+    .stat-value {
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0.2rem;
+    }
+
+    .stat-chip {
+      display: inline-flex;
+      font-size: 0.7rem;
+      padding: 0.2rem 0.5rem;
+      border-radius: 999px;
+      background: rgba(239, 68, 68, 0.17);
+      color: #fed7d7;
+      border: 1px solid rgba(248, 113, 113, 0.7);
+    }
+
+    .stat-description {
+      font-size: 0.8rem;
+      color: #cbd5f5;
+      margin-bottom: 0.6rem;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.95);
+      overflow: hidden;
+      border: 1px solid rgba(75, 85, 99, 0.8);
+    }
+
+    .progress-bar {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #22c55e, #f97316, #dc2626);
+      width: 30%;
+      transition: width 0.7s ease-out;
+    }
+
+    .stat-footnote {
+      font-size: 0.7rem;
+      color: #9ca3af;
+      margin-top: 0.4rem;
+      opacity: 0.85;
+    }
+
+    /* CAUSES + SOLUTIONS */
+
+    .two-column {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 2rem;
+      align-items: flex-start;
+    }
+
+    @media (max-width: 900px) {
+      .two-column {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 1rem;
+    }
+
+    .pill {
+      font-size: 0.75rem;
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      background: rgba(15, 23, 42, 0.7);
+      color: #e5e7eb;
+    }
+
+    .cause-list {
+      list-style: none;
+      display: grid;
+      gap: 0.7rem;
+      font-size: 0.9rem;
+      color: #e5e7eb;
+    }
+
+    .cause-list li {
+      display: flex;
+      gap: 0.55rem;
+      padding: 0.55rem 0.7rem;
+      border-radius: 0.9rem;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      align-items: flex-start;
+    }
+
+    .cause-bullet {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      margin-top: 0.35rem;
+      background: radial-gradient(circle, #f97316, #7f1d1d);
+      box-shadow: 0 0 10px rgba(248, 113, 113, 0.8);
+    }
+
+    .cause-title {
+      font-weight: 600;
+      font-size: 0.88rem;
+    }
+
+    .cause-body {
+      font-size: 0.8rem;
+      color: #cbd5f5;
+    }
+
+    .solutions-card {
+      background: radial-gradient(circle at top, rgba(34, 197, 94, 0.25), rgba(15, 23, 42, 0.97));
+      border-radius: 1.3rem;
+      padding: 1.2rem 1.2rem 1.1rem;
+      border: 1px solid rgba(34, 197, 94, 0.7);
+      box-shadow: 0 18px 55px rgba(22, 163, 74, 0.5);
+      position: sticky;
+      top: 98px;
+    }
+
+    @media (max-width: 900px) {
+      .solutions-card {
+        position: static;
+      }
+    }
+
+    .solutions-tabs {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+      background: rgba(15, 23, 42, 0.9);
+      padding: 0.25rem;
+      border-radius: 999px;
+    }
+
+    .solutions-tab {
+      flex: 1;
+      border-radius: 999px;
+      padding: 0.4rem 0.75rem;
+      font-size: 0.8rem;
+      text-align: center;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      color: #9ca3af;
+      transition: background 0.21s ease, color 0.21s ease, box-shadow 0.21s ease;
+    }
+
+    .solutions-tab.active {
+      background: radial-gradient(circle at top left, rgba(34, 197, 94, 0.9), rgba(74, 222, 128, 0.85));
+      color: #052e16;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(34, 197, 94, 0.8);
+    }
+
+    .solutions-list {
+      list-style: none;
+      display: grid;
+      gap: 0.7rem;
+      font-size: 0.85rem;
+    }
+
+    .solutions-list li {
+      display: flex;
+      gap: 0.6rem;
+      align-items: flex-start;
+    }
+
+    .solutions-icon {
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      background: #052e16;
+      border: 1px solid rgba(22, 163, 74, 0.8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+    }
+
+    .solutions-text strong {
+      font-size: 0.86rem;
+    }
+
+    .solutions-text span {
+      display: block;
+      font-size: 0.8rem;
+      color: #e5e7eb;
+      margin-top: 0.15rem;
+    }
+
+    /* INTERACTIVE: PERSONAL ACTIONS */
+
+    .actions-section {
+      background: radial-gradient(circle at top, #020617, #000);
+      border-radius: 1.6rem;
+      padding: 1.8rem 1.5rem 1.6rem;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.95);
+      margin-top: 2rem;
+    }
+
+    .actions-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 1.5rem;
+      align-items: flex-start;
+    }
+
+    @media (max-width: 900px) {
+      .actions-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 0.6rem 0 1rem;
+    }
+
+    .chip {
+      font-size: 0.75rem;
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      border: 1px dashed rgba(148, 163, 184, 0.6);
+      color: #cbd5f5;
+    }
+
+    .slider-row {
+      margin: 0.9rem 0 0.8rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      font-size: 0.85rem;
+    }
+
+    .slider-row label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .slider-row span {
+      color: #a5b4fc;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: #22c55e;
+      cursor: pointer;
+    }
+
+    .action-checkboxes {
+      display: grid;
+      gap: 0.45rem;
+      font-size: 0.85rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .action-checkboxes label {
+      display: flex;
+      gap: 0.45rem;
+      align-items: flex-start;
+      cursor: pointer;
+    }
+
+    .impact-box {
+      margin-top: 0.6rem;
+      padding: 0.75rem 0.85rem;
+      border-radius: 1rem;
+      background: rgba(21, 128, 61, 0.1);
+      border: 1px solid rgba(34, 197, 94, 0.7);
+      font-size: 0.82rem;
+      color: #bbf7d0;
+    }
+
+    .impact-value {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-right: 0.25rem;
+    }
+
+    .pledge-card {
+      background: radial-gradient(circle at top, rgba(30, 64, 175, 0.5), rgba(15, 23, 42, 0.98));
+      border-radius: 1.2rem;
+      padding: 1rem 1rem 0.9rem;
+      border: 1px solid rgba(129, 140, 248, 0.9);
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+      font-size: 0.85rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .pledge-card::after {
+      content: "";
+      position: absolute;
+      inset: -20%;
+      background: radial-gradient(circle at top, rgba(129, 140, 248, 0.2), transparent 60%);
+      opacity: 0.6;
+      pointer-events: none;
+    }
+
+    .pledge-input-row {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 0.2rem;
+    }
+
+    .pledge-input-row input {
+      flex: 1;
+      padding: 0.45rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.8);
+      background: rgba(15, 23, 42, 0.95);
+      color: #e5e7eb;
+      font-size: 0.8rem;
+      outline: none;
+    }
+
+    .pledge-input-row input:focus {
+      border-color: #38bdf8;
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.7);
+    }
+
+    .btn-pledge {
+      padding: 0.45rem 0.95rem;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, #22c55e, #a3e635);
+      color: #052e16;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 8px 22px rgba(22, 163, 74, 0.7);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .btn-pledge:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 30px rgba(22, 163, 74, 0.75);
+    }
+
+    .pledge-output {
+      font-size: 0.8rem;
+      color: #e5e7eb;
+      min-height: 1.2em;
+    }
+
+    /* QUIZ */
+
+    .quiz-section {
+      margin-top: 3rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 1.5rem;
+      align-items: flex-start;
+    }
+
+    @media (max-width: 900px) {
+      .quiz-section {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .quiz-card {
+      background: var(--card-bg);
+      border-radius: 1.4rem;
+      padding: 1.25rem 1.2rem 1.1rem;
+      border: 1px solid var(--border);
+      box-shadow: 0 16px 40px rgba(15, 23, 42, 0.9);
+    }
+
+    .quiz-question {
+      font-size: 0.95rem;
+      margin-bottom: 0.8rem;
+      font-weight: 600;
+    }
+
+    .quiz-options {
+      list-style: none;
+      display: grid;
+      gap: 0.55rem;
+      margin-bottom: 0.8rem;
+      font-size: 0.85rem;
+    }
+
+    .quiz-options li button {
+      width: 100%;
+      text-align: left;
+      background: rgba(15, 23, 42, 0.9);
+      border-radius: 0.9rem;
+      padding: 0.5rem 0.7rem;
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      color: #e5e7eb;
+      cursor: pointer;
+      transition: background 0.15s ease, border 0.15s ease, transform 0.12s ease;
+      font-size: 0.82rem;
+    }
+
+    .quiz-options li button:hover {
+      background: rgba(15, 23, 42, 0.95);
+      border-color: rgba(56, 189, 248, 0.7);
+      transform: translateY(-1px);
+    }
+
+    .quiz-options li button.correct {
+      border-color: rgba(34, 197, 94, 0.9);
+      background: rgba(22, 163, 74, 0.15);
+    }
+
+    .quiz-options li button.wrong {
+      border-color: rgba(239, 68, 68, 0.95);
+      background: rgba(127, 29, 29, 0.45);
+    }
+
+    .quiz-feedback {
+      font-size: 0.82rem;
+      min-height: 1.3em;
+    }
+
+    .quiz-score {
+      font-size: 0.85rem;
+      color: #a5b4fc;
+      margin-top: 0.4rem;
+    }
+
+    .quiz-footer {
+      font-size: 0.8rem;
+      color: #9ca3af;
+      margin-top: 0.8rem;
+    }
+
+    .cta-box {
+      background: radial-gradient(circle at top, rgba(251, 191, 36, 0.45), rgba(15, 23, 42, 0.97));
+      border-radius: 1.3rem;
+      padding: 1.1rem 1.1rem 1rem;
+      border: 1px solid rgba(251, 191, 36, 0.9);
+      font-size: 0.85rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-box::after {
+      content: "";
+      position: absolute;
+      inset: -30%;
+      background: radial-gradient(circle at top, rgba(251, 191, 36, 0.4), transparent 60%);
+      opacity: 0.7;
+      pointer-events: none;
+    }
+
+    .cta-list {
+      list-style: none;
+      margin-top: 0.6rem;
+      display: grid;
+      gap: 0.4rem;
+      font-size: 0.82rem;
+    }
+
+    .cta-list li {
+      display: flex;
+      gap: 0.35rem;
+      align-items: flex-start;
+    }
+
+    .cta-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      margin-top: 0.25rem;
+      background: #f97316;
+      box-shadow: 0 0 10px rgba(251, 146, 60, 0.9);
+    }
+
+    /* FOOTER */
+
+    footer {
+      border-top: 1px solid rgba(55, 65, 81, 0.9);
+      background: #020617;
+    }
+
+    .footer-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 2.1rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: #9ca3af;
+    }
+
+    .footer-inner a {
+      color: #a5b4fc;
+      text-decoration: none;
+    }
+
+    .footer-inner a:hover {
+      text-decoration: underline;
+    }
+
+    /* SCROLL ANIMATIONS */
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.55s ease-out, transform 0.55s ease-out;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="nav">
+      <div class="logo">
+        <div class="logo-badge" aria-hidden="true">AQI</div>
+        <span>Delhi Clean Air</span>
+      </div>
+      <div class="nav-links">
+        <a href="#problem">Problem</a>
+        <a href="#solutions">Solutions</a>
+        <a href="#actions">Your Actions</a>
+      </div>
+      <button class="nav-cta" onclick="document.getElementById('actions').scrollIntoView({behavior:'smooth'})">
+        Take the Pledge
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-text reveal">
+        <div class="hero-badge">
+          <span class="hero-badge-dot"></span>
+          Delhi air is breathing hazardous today
+        </div>
+        <h1>Delhi is choking.<br />Humans can change this story.</h1>
+        <p>
+          Each winter, a toxic mix of traffic fumes, industrial smoke and crop burning covers
+          Delhi in grey smog. But air pollution is not just a “city problem” — it’s a
+          human problem. Your daily choices can add to the haze or help clear it.
+        </p>
+        <div class="hero-actions">
+          <button class="btn-primary" onclick="document.getElementById('actions').scrollIntoView({behavior:'smooth'})">
+            ♻ Start reducing my pollution
+          </button>
+          <button class="btn-ghost" onclick="document.getElementById('quiz').scrollIntoView({behavior:'smooth'})">
+            🎯 Test my AQI knowledge
+          </button>
+        </div>
+        <div class="hero-mini">
+          <span><span class="hero-mini-dot"></span> Live AQI feeling: <strong id="heroAqiLabel">Severe</strong></span>
+          <span>😷 Recommended: N95 mask outdoors</span>
+        </div>
+      </div>
+
+      <div class="hero-visual reveal" id="heroVisual">
+        <div class="skyline">
+          <div class="smog-layer" id="smogLayer"></div>
+          <div class="aqi-chip" id="aqiChip">
+            <span class="aqi-badge"></span>
+            <span class="aqi-value" id="heroAqi">480</span>
+            <span style="font-size:0.7rem; color:#fde68a;">Severe</span>
+          </div>
+          <div class="buildings">
+            <div class="building" style="height:60%;"><small>Traffic</small></div>
+            <div class="building" style="height:78%;"><small>Industry</small></div>
+            <div class="building" style="height:52%;"><small>Dust</small></div>
+            <div class="building" style="height:70%;"><small>Burning</small></div>
+          </div>
+          <div class="road"></div>
+          <div class="cars-row">
+            <div class="car">
+              <div class="car-window"></div>
+              <div class="car-mask"></div>
+            </div>
+            <div class="car">
+              <div class="car-window"></div>
+              <div class="car-mask"></div>
+            </div>
+            <div class="car">
+              <div class="car-window"></div>
+              <div class="car-mask"></div>
+            </div>
+          </div>
+        </div>
+        <div class="hero-footer">
+          <div class="hero-toggle">
+            <div
+              class="toggle"
+              id="toggleScenario"
+              role="switch"
+              aria-checked="false"
+              tabindex="0"
+            >
+              <div class="toggle-knob"></div>
+            </div>
+            <span id="toggleLabel">Current reality</span>
+          </div>
+          <div class="hero-emojis">
+            <span aria-label="sad face">😷</span>
+            <span aria-label="lungs">🫁</span>
+            <span aria-label="plant">🌱</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATS: THE PROBLEM -->
+    <section id="problem" class="reveal">
+      <div class="section-label">The problem</div>
+      <h2 class="section-title">Why is Delhi’s air so hazardous?</h2>
+      <p class="section-subtitle">
+        Air pollution in Delhi regularly reaches “severe” levels in winter.
+        PM2.5 particles are so small they slip deep into the lungs and bloodstream,
+        increasing the risk of asthma, heart disease and strokes.
+      </p>
+
+      <div class="stats-grid">
+        <article class="stat-card">
+          <div class="stat-tag">Winter peak AQI</div>
+          <div class="stat-value">
+            <span id="statAqi">480</span>
+            <span class="stat-chip">Severe</span>
+          </div>
+          <p class="stat-description">
+            At AQI above 400, everyone may experience serious health effects —
+            even healthy adults.
+          </p>
+          <div class="progress-track">
+            <div class="progress-bar" id="aqiProgress"></div>
+          </div>
+          <p class="stat-footnote">
+            Safe AQI is 0–50. Delhi’s winter days often cross 400+.
+          </p>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-tag">PM2.5 exposure</div>
+          <div class="stat-value">
+            7–8×
+            <span style="font-size:0.85rem; font-weight:500;">Govt safe limit</span>
+          </div>
+          <p class="stat-description">
+            Tiny particles from exhaust, smoke and dust can cause
+            chronic respiratory issues and reduced lung growth in children.
+          </p>
+          <div class="progress-track">
+            <div class="progress-bar" style="width: 65%;"></div>
+          </div>
+          <p class="stat-footnote">Source: CPCB / WHO guidelines (approximate).</p>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-tag">Human impact</div>
+          <div class="stat-value">
+            1 in 8
+            <span class="stat-chip">Global deaths</span>
+          </div>
+          <p class="stat-description">
+            Globally, air pollution contributes to millions of premature deaths every year.
+            Reducing pollution literally saves lives.
+          </p>
+          <div class="progress-track">
+            <div class="progress-bar" style="width: 55%;"></div>
+          </div>
+          <p class="stat-footnote">
+            WHO and health studies link long-term exposure to serious disease.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- CAUSES & SOLUTIONS -->
+    <section id="solutions" class="reveal">
+      <div class="section-label">Causes & solutions</div>
+      <h2 class="section-title">What creates the smog – and how we can clear it</h2>
+      <p class="section-subtitle">
+        Multiple sources add up: vehicle exhaust, construction dust, burning of
+        waste, industry and seasonal crop-residue fires. Because these sources
+        are human-made, we can also reduce them with the right policies and habits.
+      </p>
+
+      <div class="two-column">
+        <!-- Causes -->
+        <div>
+          <div class="pill-row">
+            <span class="pill">🚗 Vehicles</span>
+            <span class="pill">🏭 Industry</span>
+            <span class="pill">🏗️ Construction dust</span>
+            <span class="pill">🔥 Crop & garbage burning</span>
+          </div>
+
+          <ul class="cause-list">
+            <li>
+              <div class="cause-bullet"></div>
+              <div>
+                <div class="cause-title">Vehicle Exhaust</div>
+                <div class="cause-body">
+                  Lakhs of cars, bikes, buses and trucks run daily, releasing NOx, CO and PM2.5.
+                  Idling in traffic and old vehicles without proper maintenance make it worse.
+                </div>
+              </div>
+            </li>
+            <li>
+              <div class="cause-bullet"></div>
+              <div>
+                <div class="cause-title">Dust & Construction</div>
+                <div class="cause-body">
+                  Open construction sites, uncovered materials and roadside dust get lifted
+                  into the air, especially when wind speeds are low.
+                </div>
+              </div>
+            </li>
+            <li>
+              <div class="cause-bullet"></div>
+              <div>
+                <div class="cause-title">Garbage & Crop Burning</div>
+                <div class="cause-body">
+                  Burning plastic, leaves and crop residue releases toxic gases and
+                  a huge cloud of particulates that can travel hundreds of kilometres.
+                </div>
+              </div>
+            </li>
+            <li>
+              <div class="cause-bullet"></div>
+              <div>
+                <div class="cause-title">Season & Geography</div>
+                <div class="cause-body">
+                  In winter, cold air traps pollutants near the ground (temperature inversion)
+                  and low wind means the dirty air stays above Delhi for days.
+                </div>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Solutions card -->
+        <aside class="solutions-card" aria-label="Solutions">
+          <div class="solutions-tabs">
+            <button class="solutions-tab active" data-target="personal">You</button>
+            <button class="solutions-tab" data-target="policy">Government</button>
+            <button class="solutions-tab" data-target="community">Community</button>
+          </div>
+
+          <ul class="solutions-list" id="solutionsPersonal">
+            <li>
+              <div class="solutions-icon">🚍</div>
+              <div class="solutions-text">
+                <strong>Use public transport & carpool</strong>
+                <span>Metro, buses and shared rides reduce the number of vehicles on road and cut emissions per person.</span>
+              </div>
+            </li>
+            <li>
+              <div class="solutions-icon">🚶</div>
+              <div class="solutions-text">
+                <strong>Walk or cycle for short trips</strong>
+                <span>Even replacing 2–3 km daily with walking or cycling can significantly lower your weekly footprint.</span>
+              </div>
+            </li>
+            <li>
+              <div class="solutions-icon">♻️</div>
+              <div class="solutions-text">
+                <strong>Never burn waste</strong>
+                <span>Segregate wet and dry waste, compost leaves and complain if you see open burning in your area.</span>
+              </div>
+            </li>
+            <li>
+              <div class="solutions-icon">🌳</div>
+              <div class="solutions-text">
+                <strong>Protect green spaces</strong>
+                <span>Support neighbourhood trees, parks and green belts – they help absorb some pollutants and give cleaner pockets of air.</span>
+              </div>
+            </li>
+          </ul>
+
+          <ul class="solutions-list" id="solutionsPolicy" style="display:none;">
+            <li>
+              <div class="solutions-icon">📜</div>
+              <div class="solutions-text">
+                <strong>Strict emission norms</strong>
+                <span>Enforcing BS-VI standards, inspection of vehicles and clean fuel policies can bring down exhaust pollution.</span>
+              </div>
+            </li>
+            <li>
+              <div class="solutions-icon">🏗️</div>
+              <div class="solutions-text">
+                <strong>Dust control at construction sites</strong>
+                <span>Mandatory sprinkling, green nets, wheel-washing and fines for violations reduce dust in the air.</span>
+              </div>
+            </li>
+            <li>
+              <div class="solutions-icon">🔥</div>
+              <div class="solutions-text">
+                <strong>Support to farmers to avoid burning</strong>
+                <span>Subsidies for machines like Happy Seeder and incentives for crop-residue management help stop stubble burning.</span>
+              </div>
+            </li>
+            <li>
+              <div class="solutions-icon">📊</div>
+              <div class="solutions-text">
+                <strong>Real-time monitoring & GRAP</strong>
+                <span>Using AQI data to trigger graded response actions (odd-even, bans on dirty fuels, work-from-home advisories).</span>
+              </div>
+            </li>
+          </ul>
+
+          <ul class="solutions-list" id="solutionsCommunity" style="display:none;">
+            <li>
+              <div class="solutions-icon">👨‍👩‍👧‍👦</div>
+              <div class="solutions-text">
+                <strong>Resident welfare action groups</strong>
+                <span>RWAs can track local burning, enforce no-idling rules at gates and push for greener streets.</span>
+              </div>
+            </li>
+            <li>
+              <div class="solutions-icon">🏫</div>
+              <div class="solutions-text">
+                <strong>School awareness programmes</strong>
+                <span>Children influence families: projects on clean air, sapling drives and “no-car day” challenges build habits early.</span>
+              </div>
+            </li>
+            <li>
+              <div class="solutions-icon">📣</div>
+              <div class="solutions-text">
+                <strong>Citizen reporting</strong>
+                <span>Use local helplines and apps to report construction dust, garbage burning and illegal industries.</span>
+              </div>
+            </li>
+            <li>
+              <div class="solutions-icon">🤝</div>
+              <div class="solutions-text">
+                <strong>Support clean businesses</strong>
+                <span>Choose companies that follow green practices, use electric fleets or offer sustainable products.</span>
+              </div>
+            </li>
+          </ul>
+        </aside>
+      </div>
+
+      <!-- PERSONAL ACTIONS -->
+      <div id="actions" class="actions-section reveal">
+        <div class="section-label">Interactive</div>
+        <h2 class="section-title">How much pollution can <em>you</em> avoid this week?</h2>
+        <p class="section-subtitle">
+          Move the sliders and tick the actions you are ready to take.
+          This is a simple estimation to help you visualise your personal impact.
+        </p>
+
+        <div class="actions-grid">
+          <div>
+            <div class="chip-row">
+              <span class="chip">1 km by car ≈ ~120 g CO₂-eq</span>
+              <span class="chip">Short trips are easiest to replace</span>
+            </div>
+
+            <div class="slider-row">
+              <label>
+                <span>Daily distance you travel by motor vehicle</span>
+                <strong><span id="distanceValue">10</span> km/day</strong>
+              </label>
+              <input
+                type="range"
+                min="0"
+                max="50"
+                value="10"
+                id="rangeDistance"
+              />
+            </div>
+
+            <div class="slider-row">
+              <label>
+                <span>Days per week you can avoid using a private car/bike</span>
+                <strong><span id="daysValue">3</span> days</strong>
+              </label>
+              <input
+                type="range"
+                min="0"
+                max="7"
+                value="3"
+                id="rangeDays"
+              />
+            </div>
+
+            <div class="action-checkboxes">
+              <label>
+                <input type="checkbox" id="cbCarpool" />
+                <span>Switch at least 2 commutes/week to carpool or metro</span>
+              </label>
+              <label>
+                <input type="checkbox" id="cbMask" />
+                <span>Use N95 mask on severe pollution days to protect health</span>
+              </label>
+              <label>
+                <input type="checkbox" id="cbNoBurn" />
+                <span>Refuse to burn leaves/garbage and stop others when you see it</span>
+              </label>
+              <label>
+                <input type="checkbox" id="cbTrees" />
+                <span>Care for 1–3 trees near your home (watering, no nails, no concrete on roots)</span>
+              </label>
+            </div>
+
+            <div class="impact-box" id="impactBox">
+              If you follow this plan, you avoid roughly
+              <span class="impact-value" id="impactValue">2.5</span>
+              kg of CO₂-equivalent tailpipe emissions every week.
+              That’s like skipping dozens of short car trips in a year.
+            </div>
+          </div>
+
+          <div>
+            <div class="pledge-card">
+              <strong>Make your clean-air pledge 💚</strong>
+              <p>Write a small promise to yourself. You can screenshot and share it with friends or family.</p>
+              <div class="pledge-input-row">
+                <input
+                  type="text"
+                  id="pledgeInput"
+                  placeholder="Example: I will use metro 3 days a week in November."
+                />
+                <button class="btn-pledge" id="pledgeButton">Save pledge</button>
+              </div>
+              <div class="pledge-output" id="pledgeOutput"></div>
+              <p style="font-size:0.78rem; color:#c7d2fe; margin-top:0.1rem;">
+                Tip: Ask a friend to be your “accountability partner” and check on your progress.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- QUIZ -->
+        <div id="quiz" class="quiz-section">
+          <div class="quiz-card">
+            <div class="section-label">Quick quiz</div>
+            <h3 class="quiz-question" id="quizQuestion">
+              Which of these actions helps reduce Delhi’s air pollution the most?
+            </h3>
+            <ul class="quiz-options">
+              <li><button data-correct="false">A. Only planting trees while continuing to burn waste</button></li>
+              <li><button data-correct="true">B. Using public transport + not burning waste + enforcing emission norms</button></li>
+              <li><button data-correct="false">C. Wearing a mask on polluted days</button></li>
+              <li><button data-correct="false">D. Waiting for wind to blow pollution away</button></li>
+            </ul>
+            <div class="quiz-feedback" id="quizFeedback"></div>
+            <div class="quiz-score" id="quizScore">Score: 0 / 3 attempts</div>
+            <div class="quiz-footer">
+              Hint: Air pollution is a system problem — the best solutions combine personal action, strong policy and community pressure.
+            </div>
+          </div>
+
+          <aside class="cta-box">
+            <strong>What can you do after leaving this page?</strong>
+            <ul class="cta-list">
+              <li>
+                <span class="cta-dot"></span>
+                <span>Check today’s AQI for your area and decide: mask, avoid outdoor exercise, or switch to online classes if needed.</span>
+              </li>
+              <li>
+                <span class="cta-dot"></span>
+                <span>Talk to 1 family member about not burning waste and using segregated dustbins properly.</span>
+              </li>
+              <li>
+                <span class="cta-dot"></span>
+                <span>Plan one “no-car day” this week – coordinate with friends or colleagues.</span>
+              </li>
+              <li>
+                <span class="cta-dot"></span>
+                <span>Share your pledge publicly. When more people care, policy makers are forced to act.</span>
+              </li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span>Made for awareness about Delhi air pollution and how humans can reduce it.</span>
+      <span>Share this page, not the smoke. 💚</span>
+    </div>
+  </footer>
+
+  <script>
+    // Simple helper to animate numbers
+    function animateValue(el, start, end, duration) {
+      const element = typeof el === "string" ? document.getElementById(el) : el;
+      if (!element) return;
+      const startTime = performance.now();
+
+      function frame(now) {
+        const progress = Math.min((now - startTime) / duration, 1);
+        const value = Math.round(start + (end - start) * progress);
+        element.textContent = value;
+        if (progress < 1) requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    }
+
+    // Hero scenario toggle: "Current reality" vs "Cleaner future"
+    (function setupScenarioToggle() {
+      const toggle = document.getElementById("toggleScenario");
+      const smog = document.getElementById("smogLayer");
+      const heroAqiEl = document.getElementById("heroAqi");
+      const aqiProgress = document.getElementById("aqiProgress");
+      const statAqiEl = document.getElementById("statAqi");
+      const heroAqiLabel = document.getElementById("heroAqiLabel");
+      const toggleLabel = document.getElementById("toggleLabel");
+
+      if (!toggle) return;
+
+      let cleanMode = false;
+
+      function updateScene() {
+        cleanMode = !cleanMode;
+        toggle.classList.toggle("on", cleanMode);
+        toggle.setAttribute("aria-checked", cleanMode ? "true" : "false");
+
+        if (cleanMode) {
+          smog.style.opacity = "0.25";
+          smog.style.filter = "blur(2px)";
+          animateValue(heroAqiEl, parseInt(heroAqiEl.textContent, 10), 80, 700);
+          animateValue(statAqiEl, parseInt(statAqiEl.textContent, 10), 80, 700);
+          aqiProgress.style.width = "16%";
+          heroAqiLabel.textContent = "Good";
+          toggleLabel.textContent = "Cleaner future";
+        } else {
+          smog.style.opacity = "0.9";
+          smog.style.filter = "none";
+          animateValue(heroAqiEl, parseInt(heroAqiEl.textContent, 10), 480, 700);
+          animateValue(statAqiEl, parseInt(statAqiEl.textContent, 10), 480, 700);
+          aqiProgress.style.width = "90%";
+          heroAqiLabel.textContent = "Severe";
+          toggleLabel.textContent = "Current reality";
+        }
+      }
+
+      toggle.addEventListener("click", updateScene);
+      toggle.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          updateScene();
+        }
+      });
+    })();
+
+    // Solutions tabs
+    (function setupSolutionsTabs() {
+      const tabs = document.querySelectorAll(".solutions-tab");
+      const personal = document.getElementById("solutionsPersonal");
+      const policy = document.getElementById("solutionsPolicy");
+      const community = document.getElementById("solutionsCommunity");
+      if (!tabs.length) return;
+
+      function show(target) {
+        personal.style.display = target === "personal" ? "grid" : "none";
+        policy.style.display = target === "policy" ? "grid" : "none";
+        community.style.display = target === "community" ? "grid" : "none";
+        tabs.forEach((tab) => {
+          tab.classList.toggle("active", tab.dataset.target === target);
+        });
+      }
+
+      tabs.forEach((tab) => {
+        tab.addEventListener("click", () => show(tab.dataset.target));
+      });
+    })();
+
+    // Personal impact calculator
+    (function setupImpactCalculator() {
+      const rangeDistance = document.getElementById("rangeDistance");
+      const rangeDays = document.getElementById("rangeDays");
+      const distanceValue = document.getElementById("distanceValue");
+      const daysValue = document.getElementById("daysValue");
+      const impactValue = document.getElementById("impactValue");
+      const cbCarpool = document.getElementById("cbCarpool");
+      const cbMask = document.getElementById("cbMask");
+      const cbNoBurn = document.getElementById("cbNoBurn");
+      const cbTrees = document.getElementById("cbTrees");
+
+      function updateImpact() {
+        const dailyKm = Number(rangeDistance.value);
+        const days = Number(rangeDays.value);
+
+        distanceValue.textContent = dailyKm;
+        daysValue.textContent = days;
+
+        // Rough emission factor: 0.12 kg per km (approx)
+        let avoided = dailyKm * days * 0.12;
+
+        if (cbCarpool.checked) avoided += 0.5;
+        if (cbNoBurn.checked) avoided += 0.7;
+        if (cbTrees.checked) avoided += 0.3;
+        // Mask checked protects health, not reduction, but we can reward the behaviour slightly
+        if (cbMask.checked) avoided += 0.1;
+
+        avoided = Math.max(0, avoided);
+        impactValue.textContent = avoided.toFixed(1);
+      }
+
+      [
+        rangeDistance,
+        rangeDays,
+        cbCarpool,
+        cbMask,
+        cbNoBurn,
+        cbTrees
+      ].forEach((el) => {
+        el && el.addEventListener("input", updateImpact);
+      });
+
+      updateImpact();
+    })();
+
+    // Pledge box
+    (function setupPledge() {
+      const input = document.getElementById("pledgeInput");
+      const button = document.getElementById("pledgeButton");
+      const output = document.getElementById("pledgeOutput");
+      if (!button) return;
+
+      button.addEventListener("click", () => {
+        const text = (input.value || "").trim();
+        if (!text) {
+          output.textContent = "Write a short, specific pledge first.";
+          output.style.color = "#fecaca";
+        } else {
+          output.textContent = "✅ Saved! Your pledge: “" + text + "”";
+          output.style.color = "#bbf7d0";
+        }
+      });
+    })();
+
+    // Quiz logic
+    (function setupQuiz() {
+      const options = document.querySelectorAll(".quiz-options li button");
+      const feedback = document.getElementById("quizFeedback");
+      const scoreEl = document.getElementById("quizScore");
+      if (!options.length) return;
+
+      let attempts = 0;
+      let score = 0;
+
+      options.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          attempts++;
+          const isCorrect = btn.dataset.correct === "true";
+
+          // reset styles
+          options.forEach((b) => {
+            b.classList.remove("correct", "wrong");
+          });
+
+          if (isCorrect) {
+            score++;
+            btn.classList.add("correct");
+            feedback.textContent =
+              "🎉 Correct! Big improvements come when we combine public transport, no burning and strong rules.";
+            feedback.style.color = "#bbf7d0";
+          } else {
+            btn.classList.add("wrong");
+            feedback.textContent =
+              "Not quite. Masks & trees are helpful, but the biggest impact is combining cleaner transport and stopping burning.";
+            feedback.style.color = "#fecaca";
+          }
+
+          scoreEl.textContent = "Score: " + score + " / " + attempts + " attempts";
+        });
+      });
+    })();
+
+    // Reveal-on-scroll animations
+    (function setupReveal() {
+      const revealEls = document.querySelectorAll(".reveal");
+      if (!("IntersectionObserver" in window)) {
+        // Fallback
+        revealEls.forEach((el) => el.classList.add("visible"));
+        return;
+      }
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.18 }
+      );
+
+      revealEls.forEach((el) => observer.observe(el));
+    })();
+  </script>
+</body>
+</html>
